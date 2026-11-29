@@ -12,7 +12,7 @@ public class TokenNotFoundException extends RuntimeException {
 
 	public TokenNotFoundException() {
 		super("Nie znaleziono tokenu!");
-		log.error(getMessage());
+		log.warn(getMessage());
 	}
 
 	public int getHttpStatus() {

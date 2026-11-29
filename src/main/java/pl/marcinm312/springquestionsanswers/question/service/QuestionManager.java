@@ -147,7 +147,7 @@ public class QuestionManager {
 
 			default:
 				String errorMessage = "Wspierane są tylko następujące typy plików: EXCEL, PDF";
-				log.error(errorMessage);
+				log.warn(errorMessage);
 				throw new FileException(errorMessage);
 		}
 	}

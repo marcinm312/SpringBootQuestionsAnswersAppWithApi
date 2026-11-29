@@ -12,7 +12,7 @@ public class ChangeNotAllowedException extends RuntimeException {
 
 	public ChangeNotAllowedException() {
 		super("Brak uprawnień do wykonania operacji!");
-		log.error(getMessage());
+		log.warn(getMessage());
 	}
 
 	public int getHttpStatus() {
