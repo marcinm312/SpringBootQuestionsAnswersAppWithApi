@@ -82,13 +82,13 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
 			user = userDetailsService.findUserById(Long.valueOf(userId));
 		} catch (Exception exc) {
 			String errorMessage = String.format("Error while searching user: %s %s", exc.getClass().getName(), exc.getMessage());
-			log.error(errorMessage, exc);
+			log.warn(errorMessage, exc);
 			return null;
 		}
 		if (issuedAt.isAfter(user.getDateToCompareInJwt().atZone(ZoneId.systemDefault()).toInstant())) {
 			return new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
 		}
-		log.error("The token has expired due to logging out of the user or changing the password");
+		log.warn("The token has expired due to logging out of the user or changing the password");
 		return null;
 	}
 }

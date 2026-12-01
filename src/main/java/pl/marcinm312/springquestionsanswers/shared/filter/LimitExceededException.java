@@ -12,7 +12,7 @@ public class LimitExceededException extends RuntimeException {
 
 	public LimitExceededException(int limit) {
 		super(String.format("Strona nie może zawierać więcej niż %d rekordów", limit));
-		log.error(getMessage());
+		log.warn(getMessage());
 	}
 
 	public int getHttpStatus() {

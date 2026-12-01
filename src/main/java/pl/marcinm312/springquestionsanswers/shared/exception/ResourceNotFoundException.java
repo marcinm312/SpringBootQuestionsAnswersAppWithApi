@@ -12,7 +12,7 @@ public class ResourceNotFoundException extends RuntimeException {
 
 	public ResourceNotFoundException(String message) {
 		super(message);
-		log.error(getMessage());
+		log.warn(getMessage());
 	}
 
 	public int getHttpStatus() {

@@ -11,7 +11,7 @@ public class UserNotExistsException extends RuntimeException {
 
 	public UserNotExistsException() {
 		super("Zalogowany użytkownik nie istnieje w bazie danych!");
-		log.error(getMessage());
+		log.warn(getMessage());
 	}
 
 	public int getHttpStatus() {

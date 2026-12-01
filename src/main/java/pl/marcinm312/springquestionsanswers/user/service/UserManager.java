@@ -55,7 +55,7 @@ public class UserManager {
 		log.info("Loading user by authentication name = {}", userName);
 		Optional<UserEntity> optionalUser = userRepo.findByUsername(userName);
 		if (optionalUser.isEmpty()) {
-			log.error("User {} not found!", userName);
+			log.warn("User {} not found!", userName);
 			throw new UserNotExistsException();
 		}
 		UserEntity user = optionalUser.get();

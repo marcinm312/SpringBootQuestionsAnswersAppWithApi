@@ -34,7 +34,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 	private UserEntity getUserFromOptional(Optional<UserEntity> optionalUser) {
 
 		if (optionalUser.isEmpty()) {
-			log.error("User not found!");
+			log.warn("User not found!");
 			throw new UsernameNotFoundException("Nie znaleziono użytkownika");
 		}
 		UserEntity user = optionalUser.get();
